@@ -1,0 +1,40 @@
+name: Upload and Download Artifacts
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create artifact for project
+        run: |
+          mkdir -p project-a/out
+          echo "Hello from project A" > project-a/out/hello-a.txt
+          # Do not zip: upload the directory itself so download-artifact restores files expanded
+          ls -R project-a || true
+
+      - name: Upload artifact (directory)
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-artifact
+          path: project-a/out
+
+  download:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: project-artifact
+          path: downloaded/project
+
+      - name: List downloaded contents
+        run: |
+          echo "--- downloaded tree ---"
+          ls -R downloaded || true
+

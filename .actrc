@@ -1,0 +1,4 @@
+-P ubuntu-latest=ghcr.io/catthehacker/ubuntu:act-latest
+--pull=false
+--artifact-server-path ./tmp/act-artifacts 
+--env ACT=true
